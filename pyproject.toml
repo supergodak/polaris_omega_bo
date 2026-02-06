@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "polaris-omega-bo"
+version = "0.1.0"
+description = "Nikkei 225 Binary Options Neural Ranker - IG Securities Streaming"
+requires-python = ">=3.11"
+dependencies = [
+    "trading-ig>=0.0.24",
+    "lightstreamer-client-lib",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "torch>=2.0",
+    "python-dotenv",
+    "scikit-learn",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
